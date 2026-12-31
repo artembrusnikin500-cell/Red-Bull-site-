@@ -169,7 +169,7 @@ RB.makeFruits = function (THREE, { lite, dropTex }) {
     const t = new THREE.Texture(src); t.flipY = !!d.flip; [t.wrapS, t.wrapT] = d.wrap; if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t;
   };
   async function build(name) {
-    const d = await RB.fetchPack('fruits/' + name + '.js', name), look = LOOK[name] || {}, out = new THREE.Group(), isColor = new Set(d.meshes.map(m => m.map)), done = new Map();
+    const d = await RB.fetchPack(name + '.js', name), look = LOOK[name] || {}, out = new THREE.Group(), isColor = new Set(d.meshes.map(m => m.map)), done = new Map();
     const tex = await Promise.all(d.imgs.map((x, i) => texture(x, isColor.has(i))));
     for (const m of d.meshes) {
       const g = new THREE.BufferGeometry(), P = new Int16Array(bytes(m.p)), pos = new Float32Array(P.length); for (let i = 0; i < P.length; i++) pos[i] = P[i] / 32767 * m.k;
@@ -571,6 +571,7 @@ RB.makeFluid = function (THREE, renderer, { lite, envU, CAM }) {
 
   /* ---------- Загрузка ---------- */
   let renderer; const THREE = window.THREE;
+  if (!THREE) return; // three.js не загрузился, об этом уже написано на экране
   try {
     await Promise.all([
       ...[['700 80px Jost', 'WINTER'], ['800 80px Jost', 'Red Bull'], ['400 80px Jost', 'EDITION'], ['500 80px Jost', 'mind'], ['italic 500 80px Bitter', 'Kiwi']].map(a => document.fonts.load(...a).catch(() => {})),
@@ -598,7 +599,7 @@ RB.makeFluid = function (THREE, renderer, { lite, envU, CAM }) {
     add('#fff', 2.2, 5, 5, 3, 3, 12); add('#fff', 3, 3, 10, 7, 0, -9); add('#000', 1, 2.5, 14, -5, 0, 10); add('#fff', 0.7, 14, 6, 0, -11, 0);
     const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.02).texture; scene.environmentIntensity = 0.8;
     // Настоящая фотостудия (HDRI, Poly Haven, CC0): отражения на металле, льду и соке
-    try { const s = atob(await RB.fetchPack('lib/studio.js', 'studio')), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    try { const s = atob(await RB.fetchPack('studio.js', 'studio')), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
       const d = new THREE.RGBELoader().parse(u.buffer), t = new THREE.DataTexture(d.data, d.width, d.height, THREE.RGBAFormat, d.type); t.colorSpace = THREE.LinearSRGBColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.flipY = true; t.needsUpdate = true; t.mapping = THREE.EquirectangularReflectionMapping; scene.environment = pm.fromEquirectangular(t).texture; envU.value = t; } catch (e) { console.warn('Студийный свет не загрузился, использую запасной', e); }
     pm.dispose();
   }
@@ -918,7 +919,7 @@ fluid.J.jA.value.set(F[st.a].juice); fluid.J.jB.value.set(F[st.b].juice); fluid.
   F.forEach((f, i) => {
     const b = document.createElement('button'); b.className = 'chip'; b.style.setProperty('--c', f.bg); b.title = f.name; b.setAttribute('aria-label', f.name); b.innerHTML = `<img src="${thumbs[i]}" alt="" draggable="false">`; b.onclick = () => goTo(i); $('#picker').append(b);
     const s = document.createElement('button'); s.className = 'card'; s.style.setProperty('--c', f.bg); s.style.setProperty('--l', f.light); s.style.setProperty('--d', f.dark); s.innerHTML = '<img alt=""><b></b><small></small>'; s.children[1].textContent = f.name; s.children[2].textContent = f.edition.replace('Red Bull Energy Drink', 'Energy Drink'); s.setAttribute('aria-label', `Показать вкус: ${f.name}`); s.onclick = () => goTo(i); $('#cards').append(s); const im = s.firstChild; cards.push(im);
-    im.onload = () => s.classList.add('ready'); im.onerror = () => { im.onerror = null; im.dataset.no = 1; }; im.src = `img/${f.id}.webp`; // нет готового снимка: сайт снимет его сам
+    im.onload = () => s.classList.add('ready'); im.onerror = () => { im.onerror = null; im.dataset.no = 1; }; im.src = `${f.id}.webp`; // нет готового снимка: сайт снимет его сам
   });
   history.scrollRestoration = 'manual';
   resize(); setText(st.want); st.a = st.b = st.want; applyPair();

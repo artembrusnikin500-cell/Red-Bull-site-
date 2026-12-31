@@ -7,8 +7,11 @@
 <meta name="description" content="Листайте вкусы Red Bull: банка крутится, фрукты и капли разлетаются.">
 <meta name="theme-color" content="#1f45e0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a2a94'/><circle cx='16' cy='16' r='9' fill='%23ffc906'/></svg>">
-<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
+<script>/* если какой-то файл не залили, сайт назовёт его вместо вечной загрузки */
+addEventListener('error', function (e) { var u = e.target && (e.target.tagName === 'SCRIPT' || e.target.tagName === 'LINK') && (e.target.src || e.target.href); if (!u) return;
+  var show = function () { var p = document.querySelector('#loader p'); if (p) p.textContent = 'Не хватает файла: ' + u.split('/').pop(); }; /three\.js|script\.js|styles\.css/.test(u) && (document.querySelector('#loader p') ? show() : addEventListener('DOMContentLoaded', show)); }, true);</script>
 </head>
 <body>
 <header class="top">
@@ -88,14 +91,7 @@
   <a href="#flavors" data-go="flavors">Наверх</a>
 </footer>
 
-<script src="lib/three.js"></script>
-<script src="js/flavors.js"></script>
-<script src="js/label.js"></script>
-<script src="js/fruits.js"></script>
-<script src="js/lid.js"></script>
-<script src="js/glass.js"></script>
-<script src="js/spray.js"></script>
-<script src="js/fluid.js"></script>
-<script src="js/main.js"></script>
+<script src="three.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

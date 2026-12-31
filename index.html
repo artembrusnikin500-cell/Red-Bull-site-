@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red Bull: двенадцать вкусов</title>
+<meta name="description" content="Листайте вкусы Red Bull: банка крутится, фрукты и капли разлетаются.">
+<meta name="theme-color" content="#1f45e0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a2a94'/><circle cx='16' cy='16' r='9' fill='%23ffc906'/></svg>">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="sign"><a class="brand" href="#flavors" data-go="flavors">Red Bull</a><p class="by">by Артем Брусникин</p></div>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#flavors" data-go="flavors">Вкусы</a>
+    <a href="#inside" data-go="inside">Что внутри</a>
+    <a href="#lineup" data-go="lineup">Вся линейка</a>
+  </nav>
+</header>
+
+<main>
+  <section class="track" id="flavors" aria-label="Вкусы">
+    <div class="stage" id="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+
+      <div class="hero" id="hero">
+        <h1 class="slogan">Двенадцать вкусов,<br>один заряд</h1>
+        <div class="copy" aria-live="polite">
+          <p class="edition" id="edition"></p>
+          <h2 class="name" id="name"></h2>
+          <p class="line" id="line"></p>
+          <div class="actions">
+            <button class="btn btn-main" id="open"><span>Открыть</span></button>
+            <button class="btn btn-main" id="pour"><span>Налить</span></button>
+            <button class="btn btn-soft" id="shake"><span>Взболтать</span></button>
+            <span class="arrows">
+              <button class="btn btn-arrow" id="prev" aria-label="Предыдущий вкус"><span>←</span></button>
+              <button class="btn btn-arrow" id="next" aria-label="Следующий вкус"><span>→</span></button>
+            </span>
+          </div>
+        </div>
+        <div class="picker" id="picker" role="group" aria-label="Выбор вкуса"></div>
+      </div>
+
+      <div class="inside" id="insidePanel">
+        <h2>Что внутри</h2>
+        <div class="mix" id="mix" aria-live="polite">
+          <p class="mix-edition" id="mixEdition"></p>
+          <h3 class="mix-name" id="mixName"></h3>
+          <ul id="facts">
+            <li><b>80 мг</b><span>кофеина</span></li>
+            <li><b></b><span></span></li>
+            <li><b>27 г</b><span>сахара</span></li>
+            <li><b></b><span>в банке 250&nbsp;мл</span></li>
+          </ul>
+          <p class="mix-list" id="mixList"></p>
+        </div>
+        <div class="mix-nav">
+          <button class="btn btn-arrow" id="mixPrev" aria-label="Состав предыдущего вкуса"><span>←</span></button>
+          <button class="btn btn-arrow" id="mixNext" aria-label="Состав следующего вкуса"><span>→</span></button>
+          <p id="mixCount"></p>
+        </div>
+      </div>
+      <div class="loader" id="loader"><p>Охлаждаем банки</p></div>
+    </div>
+  </section>
+
+  <section class="lineup" id="lineup">
+    <h2>Вся линейка</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <p>Неофициальный концепт. Red Bull и дизайн банок принадлежат Red Bull GmbH.</p>
+    <p>Состав приведён на банку 250 мл по этикеткам из <a href="https://world.openfoodfacts.org/">Open Food Facts</a> и магазинов. В разных странах он немного отличается.</p>
+    <details><summary>Авторы 3D-сканов, фотографий и света</summary>
+      <p>3D-сканы фруктов со Sketchfab (через Objaverse), упрощены и перекрашены:</p>
+      <ul><li><a href="https://sketchfab.com/3d-models/20a64a8d4de8469ebfaae417a6d4a187">Ананас</a>, robyp, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/ba4903793bb14dd292014c6735755190">Питайя</a>, lkd267, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/8d5e8221caeb46688ef445686076c677">Виноград</a>, Sander Mettes, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/71e75c9cb3fe460c9549016297e694ec">Персик</a>, tessie675, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/0450b57c682d4454b3beb2f8724a73f5">Нектарин</a>, cglib.team, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/154598525f904aae82c4ad29cf495a56">Абрикос</a>, alexdelker, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/ac206c0833694797bdb0f4d5e930cb50">Апельсин</a>, CR-Scan Lizard, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/9b42ef1096da4103a12fb80cad01ac15">Клубника</a>, move.run.stop, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/62f6c6368c484dd6a85a2a162133d2e0">Черника</a>, inciprocal, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/49a8eaee73a943e08fb77049f8b0d16d">Кокос</a>, Meerschaum Digital, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/d65e1b9bbff9463ba5ac2ba1cc48beef">Половинки кокоса</a>, patritevi, CC BY 4.0</li><li><a href="https://sketchfab.com/3d-models/1d4afb668a714188935966d3ee9b2e33">Инжир</a>, Digital Archive of Natural History (DiNArDa), CC BY 4.0</li></ul>
+      <p>Яблоко, киви, гранат и студийный свет: Poly Haven, CC0.</p>
+      <p>3D-библиотека three.js, MIT. Шрифты Jost, Marck Script и Bitter, SIL Open Font License.</p>
+      <p>Фото мякоти на срезах, Wikimedia Commons: Fir0002 (апельсин, абрикос, маракуйя, персик; GFDL 1.2), Prathyush Thomas и Dr. Intobesa (арбуз; GFDL 1.2), T. Voekler (питайя; CC BY-SA 3.0), Luc Viatour (киви; CC BY-SA 2.5), файл «Punica granatum 2.jpg» (гранат; CC BY-SA 3.0).</p>
+    </details>
+  </div>
+  <a href="#flavors" data-go="flavors">Наверх</a>
+</footer>
+
+<script src="lib/three.js"></script>
+<script src="js/flavors.js"></script>
+<script src="js/label.js"></script>
+<script src="js/fruits.js"></script>
+<script src="js/lid.js"></script>
+<script src="js/glass.js"></script>
+<script src="js/spray.js"></script>
+<script src="js/fluid.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
